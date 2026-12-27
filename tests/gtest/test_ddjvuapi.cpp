@@ -726,6 +726,9 @@ TEST(DdJvuApiTest, MiniexpOutlineTextAnnoAndReleasePaths)
   ddjvu_pageinfo_t page_info{};
   ASSERT_TRUE(WaitForPageInfoOk(ctx, doc, &page_info));
 
+  // Page info can be ready before the document job publishes the outline.
+  ASSERT_TRUE(WaitForJobTerminal(ctx, ddjvu_document_job(doc)));
+  ASSERT_EQ(DDJVU_JOB_OK, ddjvu_document_decoding_status(doc));
   miniexp_t outline = ddjvu_document_get_outline(doc);
   EXPECT_NE(miniexp_dummy, outline);
   ddjvu_miniexp_release(doc, outline);
