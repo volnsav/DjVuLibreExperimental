@@ -84,6 +84,10 @@ jobs:
           if-no-files-found: ignore
 
       - name: Upload binaries
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-${{ matrix.config }}-binaries
           path: |
             build/bin/${{ matrix.config }}/*.dll
             build/bin/${{ matrix.config }}/*.exe
